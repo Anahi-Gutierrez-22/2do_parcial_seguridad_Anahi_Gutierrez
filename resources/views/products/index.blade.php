@@ -1,47 +1,117 @@
 <x-app-layout>
 
-    <div class="min-h-screen bg-pink-100 p-10">
+    <x-slot name="header">
 
-        <div class="max-w-5xl mx-auto bg-white p-8 rounded-3xl shadow-2xl">
+        <h2 class="font-bold text-3xl text-black">
+            Productos
+        </h2>
 
-            <h1 class="text-4xl font-extrabold text-black bg-pink-300 px-10 py-4 rounded-2xl shadow-lg">
+    </x-slot>
 
-             Lista de Productos
-        </h1>
+    <div class="py-10 bg-pink-100 min-h-screen">
 
-            <table class="w-full border-collapse">
+        <div class="max-w-6xl mx-auto">
 
-                <thead>
+            <div class="bg-white overflow-hidden shadow-2xl sm:rounded-3xl p-10 border border-pink-300">
 
-                    <tr class="bg-pink-400 text-black">
+                <h1 class="text-4xl font-extrabold text-black mb-8 text-center">
+                    📦 Lista de Productos
+                </h1>
 
-                        <th class="p-4">ID</th>
-                        <th class="p-4">Nombre</th>
-                        <th class="p-4">Stock</th>
+                @can('crear productos')
 
-                    </tr>
+                    <div class="mb-6">
 
-                </thead>
+                        <a href="/products/create"
+                           class="bg-pink-500 hover:bg-pink-600 text-black font-bold px-6 py-3 rounded-2xl shadow-lg">
 
-                <tbody>
+                            Crear Producto
 
-                    @foreach($productos as $producto)
+                        </a>
 
-                        <tr class="text-center border-b">
+                    </div>
 
-                            <td class="p-4">{{ $producto['id'] }}</td>
+                @endcan
 
-                            <td class="p-4">{{ $producto['nombre'] }}</td>
+                <table class="w-full">
 
-                            <td class="p-4">{{ $producto['stock'] }}</td>
+                    <thead>
+
+                        <tr class="bg-pink-300 text-black">
+
+                            <th class="p-4">ID</th>
+                            <th class="p-4">Nombre</th>
+                            <th class="p-4">Stock</th>
+                            <th class="p-4">Acciones</th>
 
                         </tr>
 
-                    @endforeach
+                    </thead>
 
-                </tbody>
+                    <tbody>
 
-            </table>
+                        @foreach($productos as $producto)
+
+                            <tr class="text-center border-b">
+
+                                <td class="p-4">
+                                    {{ $producto->id }}
+                                </td>
+
+                                <td class="p-4">
+                                    {{ $producto->name }}
+                                </td>
+
+                                <td class="p-4">
+                                    {{ $producto->stock }}
+                                </td>
+
+                                <td class="p-4">
+
+                                    <div class="flex justify-center gap-3">
+
+                                        @can('editar productos')
+
+                                            <a href="/products/{{ $producto->id }}/edit"
+                                               class="bg-yellow-400 hover:bg-yellow-500 text-black font-bold px-4 py-2 rounded-xl shadow">
+
+                                                Editar
+
+                                            </a>
+
+                                        @endcan
+
+                                        @can('eliminar productos')
+
+                                            <form action="/products/{{ $producto->id }}" method="POST">
+
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <button
+                                                    class="bg-red-400 hover:bg-red-500 text-black font-bold px-4 py-2 rounded-xl shadow">
+
+                                                    Eliminar
+
+                                                </button>
+
+                                            </form>
+
+                                        @endcan
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        @endforeach
+
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </div>
 

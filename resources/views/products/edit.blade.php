@@ -1,51 +1,67 @@
 <x-app-layout>
 
-    <div class="min-h-screen bg-pink-100 p-10">
+    <x-slot name="header">
 
-        <div class="max-w-3xl mx-auto bg-white p-8 rounded-3xl shadow-2xl">
+        <h2 class="font-bold text-3xl text-black">
+            Editar Producto
+        </h2>
 
-            <h1 class="text-4xl font-extrabold text-black mb-8">
+    </x-slot>
 
-                 Editar Producto {{ $id }}
+    <div class="py-10 bg-pink-100 min-h-screen">
 
-            </h1>
+        <div class="max-w-5xl mx-auto">
 
-            <form>
+            <div class="bg-white shadow-2xl rounded-3xl p-10 border border-pink-300">
 
-                <div class="mb-5">
+                <h1 class="text-4xl font-extrabold text-black mb-8 text-center">
+                    ✏️ Editar Producto
+                </h1>
 
-                    <label class="font-bold text-black">
-                        Nombre Producto
-                    </label>
+                <form action="/products/{{ $product->id }}" method="POST">
 
-                    <input
-                        type="text"
-                        value="Laptop"
-                        class="w-full border rounded-xl p-3 mt-2">
+                    @csrf
+                    @method('PUT')
 
-                </div>
+                    <div class="mb-6">
 
-                <div class="mb-5">
+                        <label class="text-black font-bold text-lg">
+                            Nombre Producto
+                        </label>
 
-                    <label class="font-bold text-black">
-                        Stock
-                    </label>
+                        <input
+                            type="text"
+                            name="name"
+                            value="{{ $product->name }}"
+                            class="w-full mt-2 p-4 rounded-2xl border border-pink-300 shadow">
 
-                    <input
-                        type="number"
-                        value="10"
-                        class="w-full border rounded-xl p-3 mt-2">
+                    </div>
 
-                </div>
+                    <div class="mb-8">
 
-                <button
-                    class="bg-yellow-400 hover:bg-yellow-500 text-black font-bold px-6 py-3 rounded-2xl shadow-xl">
+                        <label class="text-black font-bold text-lg">
+                            Stock
+                        </label>
 
-                    Actualizar Producto
+                        <input
+                            type="number"
+                            name="stock"
+                            value="{{ $product->stock }}"
+                            class="w-full mt-2 p-4 rounded-2xl border border-pink-300 shadow">
 
-                </button>
+                    </div>
 
-            </form>
+                    <button
+                        type="submit"
+                        class="bg-yellow-400 hover:bg-yellow-500 text-black font-bold px-8 py-4 rounded-2xl shadow-lg transition duration-300">
+
+                        Actualizar Producto
+
+                    </button>
+
+                </form>
+
+            </div>
 
         </div>
 

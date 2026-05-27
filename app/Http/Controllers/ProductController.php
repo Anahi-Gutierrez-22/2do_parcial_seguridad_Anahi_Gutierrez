@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use App\Models\Product;
 
 class ProductController extends Controller implements HasMiddleware
 {
@@ -100,13 +101,7 @@ class ProductController extends Controller implements HasMiddleware
 
     public function index()
     {
-        $productos = [
-
-        ['id' => 1, 'nombre' => 'Celular', 'stock' => 10],
-        ['id' => 2, 'nombre' => 'Audiculares Inalambricos', 'stock' => 25],
-        ['id' => 3, 'nombre' => 'Cargador Portatil', 'stock' => 15],
-        ];
-
+        $productos = Product::all();
         return view('products.index', compact('productos'));
     }
 
@@ -140,7 +135,14 @@ class ProductController extends Controller implements HasMiddleware
 
     public function store(Request $request)
     {
-        return "Producto creado";
+        Product::create([
+
+        'name' => $request->name,
+
+        'stock' => $request->stock,
+        ]);
+
+        return redirect('/products');
     }
 
     /*
@@ -151,7 +153,8 @@ class ProductController extends Controller implements HasMiddleware
 
     public function edit(string $id)
     {
-        return view('products.edit', compact('id'));
+        $product = Product::findOrFail($id);
+        return view('products.edit', compact('product'));
     }
 
     /*
@@ -162,7 +165,15 @@ class ProductController extends Controller implements HasMiddleware
 
     public function update(Request $request, string $id)
     {
-        return "Producto actualizado";
+         $product = Product::findOrFail($id);
+         $product->update([
+
+        'name' => $request->name,
+
+        'stock' => $request->stock,
+        ]);
+
+        return redirect('/products');
     }
 
     /*
@@ -173,6 +184,9 @@ class ProductController extends Controller implements HasMiddleware
 
     public function destroy(string $id)
     {
-        return "Producto eliminado";
+        $product = Product::findOrFail($id);
+        $product->delete();
+
+        return redirect('/products');
     }
 }
